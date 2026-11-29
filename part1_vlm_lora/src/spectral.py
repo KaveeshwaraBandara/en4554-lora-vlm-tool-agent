@@ -52,7 +52,7 @@ def spectral_stats(W: torch.Tensor, r: int) -> dict:
     }
 
 
-def main():
+def main(argv=None):
     import pandas as pd
 
     from .model_utils import load_smolvlm
@@ -60,7 +60,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--rank", type=int, default=16)
     ap.add_argument("--model-id", default=DEFAULT_MODEL_ID)
-    a = ap.parse_args()
+    a = ap.parse_args(argv)
 
     model, _ = load_smolvlm(a.model_id, device="cpu")
     mods = dict(model.named_modules())

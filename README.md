@@ -2,7 +2,7 @@
 
 EN4554 Deep Learning for Vision – Assignment 1.
 
-- **Part 1 (`part1_vlm_lora/`):** does PiSSA's claim, faster convergence than LoRA (Meng et al., NeurIPS 2024), transfer to a ≤500M vision-language model? Tested on **SmolVLM-256M-Instruct** with **TextVQA**. Report: [`part1_vlm_lora/report/report.pdf`](part1_vlm_lora/report/report.pdf).
+- **Part 1 (`part1_vlm_lora/`):** does PiSSA's claim, faster convergence than LoRA (Meng et al., NeurIPS 2024), transfer to a ≤500M vision-language model? Tested on **SmolVLM-256M-Instruct** with **TextVQA**. Report: [`part1_vlm_lora/report/report.pdf`](part1_vlm_lora/report/report.pdf). Self-contained notebook: [`part1_vlm_lora/part1_pissa_smolvlm.ipynb`](part1_vlm_lora/part1_pissa_smolvlm.ipynb).
 - **Part 2 (`part2_tool_agent/`):** LoRA-finetuning a small LLM for tool calling (added by a teammate).
 
 Everything runs on a free Colab T4 (fp16 autocast, fixed seeds).
@@ -29,7 +29,9 @@ part1_vlm_lora/
   src/                       data, metrics, adapters (LoRA / PiSSA / minor / medium / full),
                              training, spectral analysis, report figures
   tests/                     offline CPU tests on a tiny random SmolVLM (no downloads)
-  notebooks/                 00 setup · 01 dataset headroom · 02 training · 03 analysis (CPU)
+  part1_pissa_smolvlm.ipynb  self-contained submission notebook (code + experiments + analysis)
+  tools/                     builds the submission notebook from src/
+  notebooks/                 development notebooks: 00 setup · 01 headroom · 02 training · 03 analysis (CPU)
   run_grid.sh                run groups: reproduce · main · bonus · reference
   results/                   logs, summary tables and figures behind the report
   report/                    LaTeX source + report.pdf (≤ 3 pages)
@@ -38,10 +40,13 @@ part2_tool_agent/            Part 2 (teammate)
 
 ## Reproduce the main result (Colab, ~45 min on a T4)
 
-1. Open `part1_vlm_lora/notebooks/02_train.ipynb` from GitHub in Colab and select **Runtime → T4 GPU**.
-2. Run the setup cell. It clones the repo, installs `requirements.txt` and mounts Google Drive for logs.
-3. Replace the grid cell's command with `!bash part1_vlm_lora/run_grid.sh reproduce`. This runs zero-shot, then LoRA vs PiSSA at lr 2e-5, seed 42.
-4. Run the "Quick look" cells for the table and curves.
+Open [`part1_vlm_lora/part1_pissa_smolvlm.ipynb`](part1_vlm_lora/part1_pissa_smolvlm.ipynb) in Colab, select **Runtime → T4 GPU** and **Run all**. The notebook is self-contained: all code is inlined from `src/`, built by `tools/build_submission_notebook.py`.
+- It runs zero-shot, then LoRA vs PiSSA at lr 2e-5, seed 42. Set `RUN_FULL_GRID = True` for all 8 runs.
+- It recomputes the spectral statistics.
+- It rebuilds every figure, table and paired statistic of the report from the logs.
+- It compares this session's runs with the report's logs.
+
+The development notebooks in `notebooks/` (00 setup, 01 headroom, 02 grid, 03 CPU analysis) and `run_grid.sh` drive the same code from a clone of the repo.
 
 The full grid (`main`: 2 learning rates × 2 seeds) takes ~2.7 h, more than one free-tier daily allowance, and restarts cleanly: finished runs are skipped. `python -m part1_vlm_lora.src.report_figures` rebuilds the report figures and statistics from the logs in `part1_vlm_lora/results/runs/`.
 

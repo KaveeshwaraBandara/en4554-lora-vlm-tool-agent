@@ -1,6 +1,6 @@
 # Part 1 – Does PiSSA's claim transfer to a vision-language model?
 
-**Report:** [`report/report.pdf`](report/report.pdf) · figures and tables in `results/` (rebuild with `python -m part1_vlm_lora.src.report_figures`).
+**Report:** [`report/report.pdf`](report/report.pdf) · **Notebook:** [`part1_pissa_smolvlm.ipynb`](part1_pissa_smolvlm.ipynb) · figures and tables in `results/` (rebuild with `python -m part1_vlm_lora.src.report_figures`).
 
 **Paper:** PiSSA: Principal Singular Values and Singular Vectors Adaptation of Large Language Models (Meng, Wang & Zhang, NeurIPS 2024).
 **Model:** `HuggingFaceTB/SmolVLM-256M-Instruct` (SigLIP-base/16-512 vision encoder + pixel-shuffle connector + SmolLM2-135M).

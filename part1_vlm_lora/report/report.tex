@@ -23,13 +23,20 @@
 \input{../results/tables/macros.tex}
 \newcommand{\R}[1]{\ifcsname r@#1\endcsname\csname r@#1\endcsname\else\textbf{??}\fi}
 
-\title{\vspace{-1.4cm}\Large\textbf{Does PiSSA's faster convergence transfer to a small vision--language model?}}
-\author{Imanchana Kaveeshwara Bandara (220059J) \\ \small EN4554 Deep Learning for Vision, Assignment 1, Part 1 \\
-\small Code: \url{https://github.com/KaveeshwaraBandara/en4554-lora-vlm-tool-agent}}
-\date{\vspace{-0.9cm}}
+\newcommand{\AUTHORS}{Imanchana Kaveeshwara Bandara (220059J)}
+\IfFileExists{authors.tex}{\input{authors.tex}}{}
+
+\title{\vspace{-1.5cm}\large EN4554 Deep Learning for Vision --- Assignment 1}
+\author{\AUTHORS}
+\date{\vspace{-1.0cm}}
 
 \begin{document}
 \maketitle
+\vspace{-6pt}
+\begin{center}
+{\Large\textbf{Part 1 \,·\, Does PiSSA's faster convergence transfer to a small vision--language model?}}\\[2pt]
+\small Notebook: \texttt{part1\_pissa\_smolvlm.ipynb} (self-contained) \;·\; Repository: \url{https://github.com/KaveeshwaraBandara/en4554-lora-vlm-tool-agent}
+\end{center}
 
 \section{Central claim of the paper}
 PiSSA~\cite{pissa} keeps LoRA's form $W = W^{\text{res}} + BA$~\cite{lora} but initialises $A=\sqrt{S_{[:r]}}\,V^\top_{[:r]}$ and $B=U_{[:r]}\sqrt{S_{[:r]}}$ from the top-$r$ singular triplets of the pretrained weight, freezing the residual $W^{\text{res}}$. Because the adapter starts in the principal subspace, PiSSA claims to \emph{converge faster and reach better performance than LoRA with the same number of trainable parameters} (e.g.\ Mistral-7B on GSM8K: 72.86\% vs.\ 67.7\%).
@@ -103,4 +110,7 @@ We test the \textbf{faster-convergence} claim. In the paper's Sec.~5.2 / Fig.~4 
 \bibitem{textvqa} A.~Singh et al. Towards VQA models that can read. \emph{CVPR}, 2019.
 \bibitem{vqa} S.~Antol et al. VQA: Visual question answering. \emph{ICCV}, 2015.
 \end{thebibliography}}
+
+% Part 2 (tool-calling agent) is written by a teammate and added as part2.tex
+\IfFileExists{part2.tex}{\clearpage\input{part2.tex}}{}
 \end{document}
