@@ -3,7 +3,7 @@
 EN4554 Deep Learning for Vision – Assignment 1.
 
 - **Part 1 (`part1_vlm_lora/`):** does PiSSA's claim, faster convergence than LoRA (Meng et al., NeurIPS 2024), transfer to a ≤500M vision-language model? Tested on **SmolVLM-256M-Instruct** with **TextVQA**. Report: [`part1_vlm_lora/report/report.pdf`](part1_vlm_lora/report/report.pdf). Self-contained notebook: [`part1_vlm_lora/part1_pissa_smolvlm.ipynb`](part1_vlm_lora/part1_pissa_smolvlm.ipynb).
-- **Part 2 (`part2_tool_agent/`):** LoRA-finetuning a small LLM for tool calling (added by a teammate).
+- **Part 2 (`part2_tool_agent/`):** LoRA-finetuning **Qwen2.5-0.5B-Instruct** for tool calling in an agent loop with five tools, compared with the base model and with a better prompt. Report: [`part2_tool_agent/report/EN4554 Part 2 Tool calling with LoRA.pdf`](part2_tool_agent/report/EN4554%20Part%202%20Tool%20calling%20with%20LoRA.pdf). Notebook: [`part2_tool_agent/notebooks/EN4554_Part2_Tool_Calling_LoRA.ipynb`](part2_tool_agent/notebooks/EN4554_Part2_Tool_Calling_LoRA.ipynb). Details: [`part2_tool_agent/README.md`](part2_tool_agent/README.md).
 
 Everything runs on a free Colab T4 (fp16 autocast, fixed seeds).
 
@@ -21,6 +21,18 @@ Everything runs on a free Colab T4 (fp16 autocast, fixed seeds).
 
 At the paper's learning rate PiSSA converges much faster and ends 3.3 points higher. With a 10× larger learning rate, LoRA reaches the same held-out loss and accuracy, so in this setting the advantage behaves like a larger effective step size. See the report for figures, paired statistics and the vision-specific analysis.
 
+## Part 2 at a glance
+
+700 synthetic tool-use traces for training. 100 held-out requests for testing (75 need a tool, 25 need none), with new phrasings and cities, products and dates not seen in training. LoRA r = 16, α = 32 on all attention and MLP projections, 2 epochs, ~8 min on a T4. Greedy decoding, seed 42, one run per model. Values in %.
+
+| | call validity | call accuracy | abstention | task success |
+|---|---|---|---|---|
+| Base, plain prompt | 65.3 | 46.7 | 52.0 | 44.0 |
+| Base, rule-based prompt + 3-shot | 86.7 | 65.3 | 96.0 | 71.0 |
+| **LoRA, plain prompt** | **97.3** | **93.3** | **100.0** | **93.0** |
+
+LoRA fixed 49 of the base model's 56 failures and introduced none. The better prompt fixed most unnecessary tool calls, but it still stopped after one call on every two-call request. To reproduce, open the notebook in Colab on a T4 and **Run all** (~15 min). It saves outputs to Google Drive. See [`part2_tool_agent/README.md`](part2_tool_agent/README.md).
+
 ## Repository layout
 
 ```
@@ -35,7 +47,9 @@ part1_vlm_lora/
   run_grid.sh                run groups: reproduce · main · bonus · reference
   results/                   logs, summary tables and figures behind the report
   report/                    LaTeX source + report.pdf (≤ 3 pages)
-part2_tool_agent/            Part 2 (teammate)
+part2_tool_agent/
+  notebooks/                 self-contained Colab notebook (data, tools, agent loop, LoRA training, evaluation)
+  report/                    report PDF
 ```
 
 ## Reproduce the main result (Colab, ~45 min on a T4)
